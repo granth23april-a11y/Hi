@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Rachana 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle, #ff758c, #ff7eb3);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: white;
+    border-radius: 25px;
+    padding: 30px;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+    z-index: 2;
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    color: #444;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.heart {
+    font-size: 45px;
+    animation: beat 1.2s infinite;
+}
+
+@keyframes beat {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+}
+
+button {
+    margin-top: 20px;
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #e63950;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(6); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Cute music -->
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_8c4b1db0d1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <div class="heart">💖</div>
+    <h1>Happy New Year, Rachana 🎆</h1>
+
+    <p>
+        New year, new memories…<br>
+        but my favorite part is still **you** 💕<br><br>
+        Thank you for making my world brighter,
+        warmer, and happier just by being in it.
+    </p>
+
+    <button onclick="showSurprise()">Tap for Surprise 🎁</button>
+
+    <p id="surprise" class="hidden">
+        ✨ I wish this year brings us more laughs,<br>
+        more love, and endless moments together 💫<br><br>
+        You’re my favorite part of every year 💘
+    </p>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").classList.remove("hidden");
+}
+
+// Fireworks generator
+setInterval(() => {
+    const fw = document.createElement("div");
+    fw.className = "firework";
+    fw.style.left = Math.random() * window.innerWidth + "px";
+    fw.style.top = Math.random() * window.innerHeight + "px";
+    fw.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(fw);
+
+    setTimeout(() => {
+        fw.remove();
+    }, 1500);
+}, 300);
+</script>
+
+</body>
+</html>
